@@ -54,24 +54,14 @@ export default function Chatbot() {
 
             if (!response.ok) throw new Error('API error');
 
-            const reader = response.body?.getReader();
-            const decoder = new TextDecoder();
+            const data = await response.json();
+            const aiReply = data.reply || "Sorry, I couldn't understand that.";
 
-            if (!reader) throw new Error('No stream');
-
-            while (true) {
-                const { done, value } = await reader.read();
-                if (done) break;
-
-                const chunk = decoder.decode(value, { stream: true });
-
-                // toTextStreamResponse sends plain text chunks directly
-                setMessages(prev =>
-                    prev.map(m =>
-                        m.id === assistantId ? { ...m, content: m.content + chunk } : m
-                    )
-                );
-            }
+            setMessages(prev =>
+                prev.map(m =>
+                    m.id === assistantId ? { ...m, content: aiReply } : m
+                )
+            );
         } catch (err) {
             setMessages(prev =>
                 prev.map(m =>

@@ -57,21 +57,12 @@ Only answer questions related to medical triage, specialty matching, and the boo
         });
 
         if (!text || text.trim().length === 0) {
-            return new Response("I am currently experiencing high traffic. Please try again in a moment, or feel free to book an appointment directly through the Find Doctors page.", {
-                status: 200,
-                headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-            });
+            return Response.json({ reply: "I am currently experiencing high traffic. Please try again in a moment, or feel free to book an appointment directly through the Find Doctors page." }, { status: 200 });
         }
 
-        return new Response(text, {
-            status: 200,
-            headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-        });
+        return Response.json({ reply: text }, { status: 200 });
     } catch (error: any) {
         console.error('Gemini API error:', error?.statusCode, error?.message);
-        return new Response("I am currently experiencing high traffic. Please try again in a moment, or feel free to book an appointment directly through the Find Doctors page.", {
-            status: 200,
-            headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-        });
+        return Response.json({ reply: "I am currently experiencing high traffic. Please try again in a moment, or feel free to book an appointment directly through the Find Doctors page." }, { status: 200 });
     }
 }
